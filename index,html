@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Turnos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="contenedor-turnos">
+        <header class="header-turnos">
+            <h1>📅 Gestor de Turnos</h1>
+            <p>Reserva y administración de citas online</p>
+        </header>
+
+        <!-- Formulario de reserva -->
+        <section class="formulario-seccion">
+            <div class="campo-grupo">
+                <label for="nombre">Nombre y Apellido</label>
+                <input type="text" id="nombre" placeholder="Ej: Martina Gómez">
+            </div>
+
+            <div class="fila-doble">
+                <div class="campo-grupo">
+                    <label for="servicio">Servicio / Especialidad</label>
+                    <select id="servicio">
+                        <option value="Consulta General">🩺 Consulta General</option>
+                        <option value="Odontología">🦷 Odontología</option>
+                        <option value="Peluquería">✂️ Peluquería</option>
+                        <option value="Asesoría">💼 Asesoría</option>
+                    </select>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="fecha">Fecha</label>
+                    <input type="date" id="fecha">
+                </div>
+            </div>
+
+            <!-- Botones de horario -->
+            <div class="campo-grupo">
+                <label>Seleccionar Horario Disponible</label>
+                <div class="grid-horarios" id="grid-horarios">
+                    <button type="button" class="btn-hora" data-hora="09:00">09:00</button>
+                    <button type="button" class="btn-hora" data-hora="10:30">10:30</button>
+                    <button type="button" class="btn-hora" data-hora="12:00">12:00</button>
+                    <button type="button" class="btn-hora" data-hora="15:00">15:00</button>
+                    <button type="button" class="btn-hora" data-hora="16:30">16:30</button>
+                    <button type="button" class="btn-hora" data-hora="18:00">18:00</button>
+                </div>
+            </div>
+
+            <span id="mensaje-error" class="error-texto" aria-live="polite"></span>
+
+            <button type="button" id="btn-reservar" class="btn-principal">RESERVAR TURNO</button>
+        </section>
+
+        <!-- Listado de turnos agendados -->
+        <section class="agenda-seccion">
+            <div class="agenda-header">
+                <h2>Turnos Agendados</h2>
+                <span id="contador-turnos" class="badge-contador">0 turnos</span>
+            </div>
+
+            <ul id="lista-turnos" class="lista-turnos">
+                <li class="vacio-texto">No hay turnos reservados todavía.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
