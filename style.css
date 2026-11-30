@@ -1,0 +1,259 @@
+:root {
+    --fondo-pagina: #eef2f6;
+    --tarjeta-bg: #ffffff;
+    --borde-suave: #cbd5e1;
+    --acento-principal: #0f766e;
+    --acento-hover: #115e59;
+    --acento-claro: #ccfbf1;
+    --texto-principal: #0f172a;
+    --texto-secundario: #64748b;
+    --error-rojo: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #d1fae5 0%, var(--fondo-pagina) 100%);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.contenedor-turnos {
+    width: 100%;
+    max-width: 520px;
+    background-color: var(--tarjeta-bg);
+    border: 1px solid var(--borde-suave);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.header-turnos {
+    background: linear-gradient(135deg, #134e4a, var(--acento-principal));
+    color: #ffffff;
+    padding: 22px 20px;
+    text-align: center;
+}
+
+.header-turnos h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.header-turnos p {
+    font-size: 0.85rem;
+    color: #ccfbf1;
+    margin-top: 4px;
+}
+
+/* Formulario */
+.formulario-seccion {
+    padding: 22px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.fila-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--texto-secundario);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 2px solid var(--borde-suave);
+    background-color: #f8fafc;
+    color: var(--texto-principal);
+    font-size: 0.95rem;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--acento-principal);
+    background-color: #ffffff;
+}
+
+/* Botones de horarios */
+.grid-horarios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.btn-hora {
+    background-color: #f8fafc;
+    border: 2px solid var(--borde-suave);
+    color: var(--texto-principal);
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn-hora:hover {
+    border-color: var(--acento-principal);
+    background-color: #f0fdfa;
+}
+
+.btn-hora.seleccionado {
+    background-color: var(--acento-principal);
+    border-color: var(--acento-principal);
+    color: #ffffff;
+}
+
+.error-texto {
+    color: var(--error-rojo);
+    font-size: 0.82rem;
+    font-weight: 600;
+    min-height: 18px;
+}
+
+.btn-principal {
+    background-color: var(--acento-principal);
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-principal:hover {
+    background-color: var(--acento-hover);
+    transform: translateY(-2px);
+}
+
+/* Agenda */
+.agenda-seccion {
+    padding: 18px 20px 24px;
+}
+
+.agenda-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.agenda-header h2 {
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--texto-secundario);
+}
+
+.badge-contador {
+    background-color: var(--acento-claro);
+    color: var(--acento-hover);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.lista-turnos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.vacio-texto {
+    text-align: center;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    padding: 14px;
+}
+
+.item-turno {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    border-left: 5px solid var(--acento-principal);
+    gap: 10px;
+}
+
+.turno-datos {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.turno-nombre {
+    font-weight: 800;
+    font-size: 0.98rem;
+}
+
+.turno-detalle {
+    font-size: 0.82rem;
+    color: var(--texto-secundario);
+    font-weight: 600;
+}
+
+.btn-cancelar {
+    background-color: #fee2e2;
+    color: var(--error-rojo);
+    border: none;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-cancelar:hover {
+    background-color: #fecaca;
+}
+
+@media (max-width: 480px) {
+    .fila-doble {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-horarios {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
